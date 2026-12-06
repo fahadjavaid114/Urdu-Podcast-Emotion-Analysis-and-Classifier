@@ -1,0 +1,13 @@
+{
+  "encoder": "microsoft/Multilingual-MiniLM-L12-H384",
+  "classes": [
+    "anger",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "max_length": 256
+}

@@ -1,0 +1,9 @@
+streamlit>=1.57,<2
+transformers>=4.56,<5
+torch>=2.6
+sentencepiece>=0.2
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.8
+protobuf>=7.36.1,<8

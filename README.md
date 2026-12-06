@@ -1,0 +1,2 @@
+# Urdu-Podcast-Emotion-Analysis-and-Classifier
+Streamlit app that predicts emotions from Urdu podcast transcripts, visualizes clip-level predictions and five-minute trends, and exports results as CSV.

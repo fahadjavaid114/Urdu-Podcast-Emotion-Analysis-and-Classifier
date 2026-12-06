@@ -56,11 +56,18 @@ def show_results(result, elapsed):
                      x_label="Minutes into the episode", y_label="Predicted emotion")
 
 
-st.set_page_config(page_title="Urdu podcast emotions", layout="wide")
-st.title("Urdu podcast emotions")
-upload = st.file_uploader("Podcast episode CSV", type="csv",
-                          help="Include start_s in seconds and a transcript for each clip.")
-if upload is not None:
+app_title = "Urdu Podcast Emotion Analysis and Classifier"
+st.set_page_config(page_title=app_title, layout="wide")
+st.title(app_title)
+st.caption("Drag and drop an episode CSV into the upload area below, or browse for a file.")
+upload = st.file_uploader(
+    "Podcast episode CSV",
+    type="csv",
+    help="Include start_s in seconds and a transcript for each clip.",
+)
+if upload is None:
+    st.button("Predict emotions", type="primary", disabled=True)
+else:
     payload = upload.getvalue()
     key = hashlib.sha256(payload).hexdigest()
     try:
@@ -68,7 +75,8 @@ if upload is not None:
     except (ValueError, UnicodeError) as exc:
         st.error(str(exc))
         st.stop()
-    if st.button("Predict emotions", type="primary"):
+    st.caption("Press Enter to predict emotions.")
+    if st.button("Predict emotions", type="primary", shortcut="Enter"):
         bar = st.progress(0.0, "Loading model")
         start = time.perf_counter()
         try:

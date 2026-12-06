@@ -59,11 +59,30 @@ def show_results(result, elapsed):
 app_title = "Urdu Podcast Emotion Analysis and Classifier"
 st.set_page_config(page_title=app_title, layout="wide")
 st.title(app_title)
-st.caption("Drag and drop an episode CSV into the upload area below, or browse for a file.")
+st.html("""
+<style>
+.st-key-episode_csv [data-testid="stFileUploaderDropzone"] {
+    align-content: center;
+    column-gap: 0.875rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-height: 7.5rem;
+    padding: 0.875rem 1rem;
+    row-gap: 0.5rem;
+}
+.st-key-episode_csv [data-testid="stFileUploaderDropzone"]::before {
+    content: "Drag and drop your episode CSV here";
+    flex: 0 0 100%;
+    font-weight: 600;
+    text-align: center;
+}
+</style>
+""")
 upload = st.file_uploader(
     "Podcast episode CSV",
     type="csv",
-    help="Include start_s in seconds and a transcript for each clip.",
+    key="episode_csv",
+    help="Drag and drop one CSV or select Upload. Include start_s in seconds and a transcript for each clip.",
 )
 if upload is None:
     st.button("Predict emotions", type="primary", disabled=True)

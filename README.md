@@ -1,8 +1,8 @@
 # Urdu Podcast Emotion Analysis and Classifier
 
-This Streamlit app predicts emotions from Urdu podcast transcripts. It was built for Phase 2 of a Deep Learning course project.
+**Live demo:** [https://urdu-podcast-emotion-analysis-and-classifier-dkgh7mvjjwd8thvq6.streamlit.app/](https://urdu-podcast-emotion-analysis-and-classifier-dkgh7mvjjwd8thvq6.streamlit.app/)
 
-[Open the live Streamlit app](https://urdu-podcast-emotion-analysis-and-classifier-dkgh7mvjjwd8thvq6.streamlit.app/)
+This Streamlit app predicts emotions from Urdu podcast transcripts. It was built for Phase 2 of a Deep Learning course project.
 
 ## How to use the app
 
@@ -22,7 +22,7 @@ Multilingual MiniLM converts each transcript into an embedding. A PyTorch classi
 
 In a local CPU test with the model already loaded, the app processed **151 clips from a held-out episode in 15.2 seconds**. The exported CSV retained all 151 input rows.
 
-## Run locally
+## Local run setup
 
 Clone this repository and open a terminal in its root folder. The local demo was tested with Python 3.13.
 
